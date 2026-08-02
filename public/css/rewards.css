@@ -1,0 +1,126 @@
+/* ── HERO ── */
+.rewards-hero {
+  background: linear-gradient(135deg, #0d9e82, #097a64);
+  border-radius: var(--radius); padding: 2rem;
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 1.5rem; margin-bottom: 1.25rem; overflow: hidden; position: relative;
+}
+.rewards-hero-left { flex: 1; }
+.rewards-hero-label {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.15); color: white;
+  padding: 0.3rem 0.75rem; border-radius: 50px;
+  font-size: 0.82rem; font-weight: 700; margin-bottom: 0.75rem;
+}
+.rewards-hero-desc { color: rgba(255,255,255,0.85); font-size: 0.9rem; margin-bottom: 1.25rem; line-height: 1.5; max-width: 420px; }
+.rewards-points-box { background: rgba(255,255,255,0.12); border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1.25rem; }
+.rewards-points-row { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem; }
+.rewards-points-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.7); margin-bottom: 4px; }
+.rewards-points-num { font-family: 'Sora', sans-serif; font-size: 2rem; font-weight: 800; color: white; }
+.rewards-next-label { font-size: 0.8rem; color: rgba(255,255,255,0.75); text-align: right; line-height: 1.4; }
+.rewards-progress-track { height: 8px; background: rgba(255,255,255,0.2); border-radius: 50px; overflow: hidden; }
+.rewards-progress-fill { height: 100%; background: linear-gradient(90deg, #ffd700, #ffb300); border-radius: 50px; transition: width 0.8s ease; }
+.rewards-hero-btns { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.rewards-hero-img { flex-shrink: 0; }
+.rewards-hero-illustration { width: 120px; height: 120px; display: flex; align-items: center; justify-content: center; position: relative; }
+.floating-coins { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.coin { position: absolute; font-size: 1.5rem; animation: floatCoin 3s ease-in-out infinite; }
+.coin:nth-child(1) { top: 10%; left: 60%; animation-delay: 0s; }
+.coin:nth-child(2) { top: 50%; left: 80%; animation-delay: 0.7s; }
+.coin:nth-child(3) { top: 70%; left: 40%; animation-delay: 1.4s; }
+@keyframes floatCoin { 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(-12px) rotate(15deg)} }
+
+/* ── STATS ── */
+.rewards-stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; margin-bottom: 1.25rem; }
+.rstat-card { background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); padding: 1.25rem; }
+.rstat-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+.rstat-badge { font-size: 0.7rem; font-weight: 700; padding: 0.2rem 0.5rem; border-radius: 50px; background: var(--teal-light); color: var(--teal); }
+.rstat-badge--green { background: #e6f7f4; color: var(--teal); }
+.rstat-label { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 4px; }
+.rstat-num { font-family: 'Sora', sans-serif; font-size: 1.6rem; font-weight: 800; color: var(--text); }
+.rstat-rank { font-size: 1rem; color: var(--teal); }
+
+/* ── HOW TO EARN ── */
+.rewards-earn-card { background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border); padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; }
+.rewards-earn-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; font-weight: 600; font-size: 0.95rem; }
+.rewards-guide-link { font-size: 0.85rem; color: var(--teal); font-weight: 600; }
+.rewards-earn-steps { display: flex; align-items: center; gap: 0; justify-content: space-between; }
+.earn-step { text-align: center; flex: 1; }
+.earn-step-icon { width: 48px; height: 48px; border-radius: 50%; background: var(--teal-light); display: grid; place-items: center; margin: 0 auto 0.5rem; }
+.earn-step-name { font-size: 0.82rem; font-weight: 600; color: var(--text-2); margin-bottom: 2px; }
+.earn-step-pts { font-size: 0.82rem; font-weight: 700; color: var(--teal); }
+.earn-step-arrow { color: var(--teal-mid); font-size: 1.2rem; flex-shrink: 0; padding: 0 0.25rem; }
+
+/* ── CATALOGUE ── */
+.rewards-catalogue-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
+.rewards-section-title { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1rem; color: var(--text); }
+.rewards-filter-tabs { display: flex; gap: 0.4rem; }
+.rfil { padding: 0.35rem 0.9rem; border-radius: 50px; font-size: 0.82rem; font-weight: 600; cursor: pointer; border: 1.5px solid var(--border); background: var(--surface); color: var(--text-2); transition: all 0.15s; }
+.rfil:hover { border-color: var(--teal); color: var(--teal); }
+.rfil.active { background: var(--teal); color: white; border-color: var(--teal); }
+
+.rewards-catalogue { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; margin-bottom: 1.25rem; }
+.reward-card { background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); overflow: hidden; position: relative; transition: transform 0.2s, box-shadow 0.2s; }
+.reward-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.reward-popular-badge { position: absolute; top: 0.6rem; left: 0.6rem; background: var(--lost); color: white; font-size: 0.65rem; font-weight: 800; padding: 0.2rem 0.5rem; border-radius: 50px; z-index: 1; }
+.reward-instant-badge { position: absolute; top: 0.6rem; right: 0.6rem; background: var(--teal); color: white; font-size: 0.65rem; font-weight: 800; padding: 0.2rem 0.5rem; border-radius: 50px; z-index: 1; }
+.reward-card-img { height: 120px; display: flex; align-items: center; justify-content: center; background: var(--bg); }
+.reward-card-body { padding: 1rem; }
+.reward-card-name { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 0.92rem; margin-bottom: 3px; }
+.reward-card-desc { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.75rem; }
+.reward-card-footer { display: flex; justify-content: space-between; align-items: center; }
+.reward-pts-badge { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 0.85rem; color: var(--teal); }
+.reward-locked-btn { background: var(--bg); color: var(--text-muted); border: 1px solid var(--border); cursor: not-allowed; opacity: 0.6; }
+
+/* ── BOTTOM ROW ── */
+.rewards-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 1.25rem; }
+.rewards-activity, .rewards-badges { padding: 1.25rem; }
+
+.activity-list { display: flex; flex-direction: column; gap: 0; }
+.activity-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
+.activity-row:last-child { border-bottom: none; }
+.activity-icon { width: 36px; height: 36px; border-radius: 50%; background: var(--teal-light); display: grid; place-items: center; flex-shrink: 0; }
+.activity-info { flex: 1; }
+.activity-desc { font-size: 0.88rem; font-weight: 500; }
+.activity-time { font-size: 0.75rem; color: var(--text-muted); }
+.activity-pts { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 0.95rem; }
+.activity-pts--pos { color: var(--teal); }
+.activity-pts--neg { color: var(--danger); }
+
+.badges-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 0.75rem; margin-bottom: 1rem; text-align: center; }
+.badge-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.badge-circle { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; transition: transform 0.2s; }
+.badge-item:not(.badge-item--locked) .badge-circle:hover { transform: scale(1.1); }
+.badge-item--locked .badge-circle { opacity: 0.4; }
+.badge-name { font-size: 0.78rem; font-weight: 700; }
+.badge-unlock-hint { display: flex; align-items: center; gap: 8px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.75rem 1rem; font-size: 0.82rem; color: var(--text-2); }
+
+/* ── FOOTER BANNER ── */
+.rewards-footer-banner { background: var(--bg); border-radius: var(--radius); border: 1px solid var(--border); padding: 2rem; text-align: center; color: var(--text-2); font-size: 0.93rem; margin-bottom: 1.25rem; }
+
+/* ── MODAL ── */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); backdrop-filter: blur(4px); z-index: 200; display: flex; align-items: center; justify-content: center; }
+.modal-box { background: var(--surface); border-radius: var(--radius); padding: 2rem; max-width: 380px; width: 90%; text-align: center; box-shadow: var(--shadow-lg); }
+.modal-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+.modal-box h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+.modal-box p { color: var(--text-2); font-size: 0.9rem; margin-bottom: 1.5rem; }
+.modal-actions { display: flex; gap: 0.75rem; justify-content: center; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .rewards-catalogue { grid-template-columns: repeat(2,1fr); }
+  .rewards-stats { grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width: 768px) {
+  .rewards-hero { flex-direction: column; }
+  .rewards-hero-img { display: none; }
+  .rewards-earn-steps { flex-direction: column; gap: 0.75rem; }
+  .earn-step-arrow { transform: rotate(90deg); }
+  .rewards-bottom { grid-template-columns: 1fr; }
+  .rewards-catalogue { grid-template-columns: repeat(2,1fr); }
+  .rewards-stats { grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width: 480px) {
+  .rewards-catalogue { grid-template-columns: 1fr; }
+  .rewards-stats { grid-template-columns: 1fr 1fr; }
+}

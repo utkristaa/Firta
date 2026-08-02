@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FIRTA Rewards</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/rewards.css">
+</head>
+<body class="dashboard-layout">
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<button class="sidebar-toggle" id="sidebarToggle">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+</button>
+
+<aside class="sidebar">
+  <a href="/dashboard" class="sidebar-logo" style="text-decoration:none">
+    <div class="logo-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="white" stroke-width="2.5"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></div>
+    <span>FIRTA</span>
+  </a>
+  <div class="sidebar-label">NAVIGATION</div>
+  <nav class="sidebar-nav">
+    <a href="/dashboard" class="sidebar-link">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Dashboard
+    </a>
+    <a href="/my-items" class="sidebar-link">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/></svg>
+      My Items
+    </a>
+    <a href="/settings" class="sidebar-link">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      Settings
+    </a>
+    <a href="/rewards" class="sidebar-link active">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      Rewards
+    </a>
+  </nav>
+  <div class="sidebar-user">
+    <div class="user-avatar"><%= user.name.charAt(0).toUpperCase() %></div>
+    <div class="user-info">
+      <div class="user-name"><%= user.name %></div>
+      <div class="user-plan"><%= user.plan %> Plan</div>
+    </div>
+  </div>
+  <a href="/logout" class="logout-link">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+    Log Out
+  </a>
+</aside>
+
+<main class="main-content" style="padding:1.25rem">
+
+  <!-- Hero Banner -->
+  <div class="rewards-hero">
+    <div class="rewards-hero-left">
+      <div class="rewards-hero-label">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        FIRTA Rewards
+      </div>
+      <p class="rewards-hero-desc">Every good deed counts. Track your impact and redeem exclusive perks for helping our community.</p>
+
+      <div class="rewards-points-box">
+        <div class="rewards-points-row">
+          <div>
+            <div class="rewards-points-label">YOUR POINTS</div>
+            <div class="rewards-points-num"><%= finder ? finder.total_points.toLocaleString() : '0' %></div>
+          </div>
+          <div class="rewards-next-label">
+            <%= pointsUntilNext %> points until<br>
+            <strong style="color:#ffd700"><%= nextReward.name %></strong>
+          </div>
+        </div>
+        <div class="rewards-progress-track">
+          <div class="rewards-progress-fill" style="width:<%= progressPct %>%"></div>
+        </div>
+      </div>
+
+      <div class="rewards-hero-btns">
+        <a href="#catalogue" class="btn btn-primary btn-sm">Redeem Rewards</a>
+        <a href="#activity" class="btn btn-sm" style="background:rgba(255,255,255,0.15);color:white;border:none">View History</a>
+      </div>
+    </div>
+    <div class="rewards-hero-img">
+      <div class="rewards-hero-illustration">
+        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <div class="floating-coins">
+          <div class="coin">🪙</div>
+          <div class="coin">🪙</div>
+          <div class="coin">🪙</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats Row -->
+  <div class="rewards-stats">
+    <div class="rstat-card">
+      <div class="rstat-top">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <% if (topPct <= 5) { %><span class="rstat-badge">Top 5%</span><% } %>
+        <% if (finder && finder.total_points > 0) { %><span class="rstat-badge rstat-badge--green">+15%</span><% } %>
+      </div>
+      <div class="rstat-label">Total Points</div>
+      <div class="rstat-num"><%= finder ? finder.total_points.toLocaleString() : '0' %></div>
+    </div>
+    <div class="rstat-card">
+      <div class="rstat-top">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><path d="M20 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/></svg>
+        <% if (topPct <= 5) { %><span class="rstat-badge">Top 5%</span><% } %>
+      </div>
+      <div class="rstat-label">Items Returned</div>
+      <div class="rstat-num"><%= finder ? finder.items_returned : '0' %></div>
+    </div>
+    <div class="rstat-card">
+      <div class="rstat-top">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><path d="M20 12V22H4V12"/><path d="M22 7H2v5h20V7z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg>
+      </div>
+      <div class="rstat-label">Rewards Claimed</div>
+      <div class="rstat-num"><%= finder ? finder.rewards_claimed : '0' %></div>
+    </div>
+    <div class="rstat-card">
+      <div class="rstat-top">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 010-5C7 4 8 7 8 7"/><path d="M18 9h1.5a2.5 2.5 0 000-5C17 4 16 7 16 7"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0012 0V2z"/></svg>
+      </div>
+      <div class="rstat-label">Current Rank</div>
+      <div class="rstat-num rstat-rank"><%= finder ? finder.rank : 'Bronze' %> Helper</div>
+    </div>
+  </div>
+
+  <!-- How to Earn -->
+  <div class="rewards-earn-card">
+    <div class="rewards-earn-header">
+      <span>How to Earn Points</span>
+      <a href="#" class="rewards-guide-link">Full Guide</a>
+    </div>
+    <div class="rewards-earn-steps">
+      <div class="earn-step">
+        <div class="earn-step-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
+        </div>
+        <div class="earn-step-name">Scan QR</div>
+        <div class="earn-step-pts">+5 Points</div>
+      </div>
+      <div class="earn-step-arrow">→</div>
+      <div class="earn-step">
+        <div class="earn-step-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        </div>
+        <div class="earn-step-name">Send Message</div>
+        <div class="earn-step-pts">+20 Points</div>
+      </div>
+      <div class="earn-step-arrow">→</div>
+      <div class="earn-step">
+        <div class="earn-step-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="earn-step-name">Owner Confirms</div>
+        <div class="earn-step-pts">+100 Points</div>
+      </div>
+      <div class="earn-step-arrow">→</div>
+      <div class="earn-step">
+        <div class="earn-step-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f0c040" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div class="earn-step-name">1st Return Bonus</div>
+        <div class="earn-step-pts">+50 Points</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reward Catalogue -->
+  <div id="catalogue" class="rewards-catalogue-header">
+    <span class="rewards-section-title">Reward Catalogue</span>
+    <div class="rewards-filter-tabs">
+      <button class="rfil active" onclick="filterCat('All',this)">All</button>
+      <button class="rfil" onclick="filterCat('Cashback',this)">Cashback</button>
+      <button class="rfil" onclick="filterCat('Merch',this)">Merch</button>
+    </div>
+  </div>
+
+  <div class="rewards-catalogue" id="catalogueGrid">
+    <% const currentPoints = finder ? finder.total_points : 0; %>
+    <% rewards.forEach(reward => { %>
+    <div class="reward-card" data-type="<%= reward.type %>">
+      <% if (reward.popular) { %><div class="reward-popular-badge">POPULAR</div><% } %>
+      <% if (reward.instant) { %><div class="reward-instant-badge">INSTANT</div><% } %>
+      <div class="reward-card-img reward-img--<%= reward.id %>">
+        <% if (reward.id === 'sticker_pack') { %>
+          <div style="font-size:2.5rem">🏷️</div>
+        <% } else if (reward.id === 'tote_bag') { %>
+          <div style="font-size:2.5rem">👜</div>
+        <% } else if (reward.id === 'cashback_500') { %>
+          <div style="font-size:2.5rem">💳</div>
+        <% } else { %>
+          <div style="font-size:2.5rem">⭐</div>
+        <% } %>
+      </div>
+      <div class="reward-card-body">
+        <div class="reward-card-name"><%= reward.name %></div>
+        <div class="reward-card-desc"><%= reward.desc %></div>
+        <div class="reward-card-footer">
+          <span class="reward-pts-badge"><%= reward.points %> Pts</span>
+          <% if (currentPoints >= reward.points) { %>
+          <button class="btn btn-primary btn-sm" onclick="claimReward('<%= reward.id %>', '<%= reward.name %>', <%= reward.points %>)">Claim</button>
+          <% } else { %>
+          <button class="btn btn-sm reward-locked-btn" disabled>Locked</button>
+          <% } %>
+        </div>
+      </div>
+    </div>
+    <% }) %>
+  </div>
+
+  <!-- Bottom Row: Activity + Badges -->
+  <div class="rewards-bottom">
+
+    <!-- Recent Activity -->
+    <div class="rewards-activity card" id="activity">
+      <h3 class="rewards-section-title" style="margin-bottom:1rem">Recent Activity</h3>
+      <% if (ledger.length === 0) { %>
+      <div style="text-align:center;padding:2rem;color:var(--text-muted)">
+        <div style="font-size:2rem;margin-bottom:0.5rem">📭</div>
+        <p>No activity yet. Start by scanning a QR code!</p>
+      </div>
+      <% } else { %>
+      <div class="activity-list">
+        <% ledger.forEach(entry => { %>
+        <div class="activity-row">
+          <div class="activity-icon">
+            <% if (entry.action === 'scan_qr') { %>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+            <% } else if (entry.action === 'return_confirmed') { %>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            <% } else if (entry.action === 'reward_claimed') { %>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--lost)" stroke-width="2"><path d="M20 12V22H4V12"/></svg>
+            <% } else { %>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            <% } %>
+          </div>
+          <div class="activity-info">
+            <div class="activity-desc"><%= entry.description || entry.action %></div>
+            <div class="activity-time"><span data-utc="<%= entry.created_at %>" data-format="time">--</span></div>
+          </div>
+          <div class="activity-pts <%= entry.points > 0 ? 'activity-pts--pos' : 'activity-pts--neg' %>">
+            <%= entry.points > 0 ? '+' : '' %><%= entry.points %>
+          </div>
+        </div>
+        <% }) %>
+      </div>
+      <% } %>
+    </div>
+
+    <!-- Badge Collection -->
+    <div class="rewards-badges card">
+      <h3 class="rewards-section-title" style="margin-bottom:1rem">Badge Collection</h3>
+      <div class="badges-grid">
+        <% const ranks = ['Bronze','Silver','Gold','Diamond']; %>
+        <% const rankColors = { Bronze:'#cd7f32', Silver:'#a8a9ad', Gold:'#ffd700', Diamond:'#b9f2ff' }; %>
+        <% ranks.forEach((r,i) => { %>
+        <div class="badge-item <%= i <= rankIdx ? '' : 'badge-item--locked' %>">
+          <div class="badge-circle" style="background:<%= i <= rankIdx ? rankColors[r] : '#e2ecea' %>">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M6 9H4.5a2.5 2.5 0 010-5C7 4 8 7 8 7"/><path d="M18 9h1.5a2.5 2.5 0 000-5C17 4 16 7 16 7"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0012 0V2z"/></svg>
+          </div>
+          <div class="badge-name" style="color:<%= i <= rankIdx ? rankColors[r] : 'var(--text-muted)' %>"><%= r %></div>
+        </div>
+        <% }) %>
+      </div>
+      <% const returnsNeededForDiamond = Math.max(0, 15 - (finder ? finder.items_returned : 0)); %>
+      <% if (returnsNeededForDiamond > 0) { %>
+      <div class="badge-unlock-hint">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+        Complete <strong><%= returnsNeededForDiamond %> more returns</strong> to unlock Diamond Tier!
+      </div>
+      <% } else { %>
+      <div class="badge-unlock-hint" style="color:var(--teal);border-color:var(--teal-mid);background:var(--teal-light)">
+        💎 You've reached Diamond Tier! You're a FIRTA legend.
+      </div>
+      <% } %>
+    </div>
+  </div>
+
+  <!-- Footer Banner -->
+  <div class="rewards-footer-banner">
+    <div style="font-size:2rem;margin-bottom:0.5rem">🤝</div>
+    <p>Every item you return makes someone's day better.</p>
+    <p style="margin-top:4px;opacity:0.7;font-size:0.85rem">Join our helpers making the world a more honest place.</p>
+  </div>
+
+  <!-- Claim Modal -->
+  <div class="modal-overlay" id="claimModal" style="display:none" onclick="closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-icon" id="modalIcon">🎁</div>
+      <h3 id="modalTitle">Claim Reward</h3>
+      <p id="modalDesc"></p>
+      <div id="modalResult" style="display:none"></div>
+      <div class="modal-actions" id="modalActions">
+        <button class="btn btn-primary btn-sm" id="modalConfirmBtn">Confirm Claim</button>
+        <button class="btn btn-outline btn-sm" onclick="closeModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script src="/js/mobile.js"></script>
+<script src="/js/time.js"></script>
+<script>
+let pendingRewardId = null;
+
+function filterCat(type, btn) {
+  document.querySelectorAll('.rfil').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.reward-card').forEach(card => {
+    card.style.display = (type === 'All' || card.dataset.type === type) ? '' : 'none';
+  });
+}
+
+function claimReward(id, name, points) {
+  pendingRewardId = id;
+  document.getElementById('modalTitle').textContent = 'Claim ' + name;
+  document.getElementById('modalDesc').textContent = 'This will deduct ' + points + ' points from your balance. Are you sure?';
+  document.getElementById('modalResult').style.display = 'none';
+  document.getElementById('modalActions').style.display = 'flex';
+  document.getElementById('claimModal').style.display = 'flex';
+  document.getElementById('modalConfirmBtn').onclick = confirmClaim;
+}
+
+async function confirmClaim() {
+  if (!pendingRewardId) return;
+  const btn = document.getElementById('modalConfirmBtn');
+  btn.disabled = true; btn.textContent = 'Processing...';
+  try {
+    const res  = await fetch('/rewards/claim', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ rewardId: pendingRewardId }),
+    });
+    const data = await res.json();
+    document.getElementById('modalActions').style.display = 'none';
+    const result = document.getElementById('modalResult');
+    result.style.display = 'block';
+    if (data.ok) {
+      result.innerHTML = '<div style="color:var(--teal);font-weight:600;text-align:center">✅ ' + data.message + '</div>';
+      setTimeout(() => { closeModal(); location.reload(); }, 2500);
+    } else {
+      result.innerHTML = '<div style="color:var(--danger);text-align:center">❌ ' + data.error + '</div>';
+      setTimeout(closeModal, 2000);
+    }
+  } catch(e) { closeModal(); }
+}
+
+function closeModal() {
+  document.getElementById('claimModal').style.display = 'none';
+  pendingRewardId = null;
+}
+</script>
+</body>
+</html>
